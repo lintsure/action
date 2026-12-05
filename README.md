@@ -91,7 +91,7 @@ This action is the pull request check. The same engine also runs earlier, while 
 |---|---|---|
 | CLI | `npx lintsure scan` | A report in your terminal, when you ask |
 | MCP server | `npx lintsure setup` | Your agent can check its own work and explain a finding |
-| Plugin | `npx lintsure plugin` | Guards that run on each edit and command, for Claude Code, Cursor, Codex and Gemini CLI |
+| Plugin | `npx lintsure plugin` | Guards that run on each edit and command, for Claude Code, Grok Build, Codex and Gemini CLI |
 
 More in [lintsure/lintsure](https://github.com/lintsure/lintsure) and [lintsure/plugin](https://github.com/lintsure/plugin).
 
