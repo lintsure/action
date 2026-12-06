@@ -15,8 +15,8 @@ Agents write code fast, and some of it carries problems a quick review misses: a
 ## What you get
 
 - **Findings on the changed lines.** Each one shows on its line in the pull request, with what is wrong and a proposed fix. The full report goes into the job summary.
-- **116 rules** for the problems AI-written code often has: secrets in source, open databases, personal data in logs, unsafe agent settings, risky skills and tool servers.
-- **Eight frameworks.** Each finding is mapped to the controls it touches in the OWASP Top 10, the OWASP API Security Top 10, the OWASP LLM Top 10, the OWASP Agentic Skills Top 10, the CWE Top 25, GDPR, the EU AI Act and the EU Cyber Resilience Act.
+- **119 rules** for the problems AI-written code often has: secrets in source, open databases, personal data in logs, unsafe agent settings, risky skills and tool servers.
+- **Nine frameworks.** Each finding is mapped to the controls it touches in the OWASP Top 10, the OWASP Top 10 for Agentic Applications, the OWASP API Security Top 10, the OWASP LLM Top 10, the OWASP Agentic Skills Top 10, the CWE Top 25, GDPR, the EU AI Act and the EU Cyber Resilience Act.
 - **A gate you control.** Fail the job on a clear problem, on anything unsure, or never. Old findings don't block your first pull request.
 - **The same answer every time.** The check is a fixed rule engine, not a language model. Same code in, same result out.
 - **No secrets and no account.** Nothing to sign up for, and nothing leaves the runner unless you turn on the pull request comment.
