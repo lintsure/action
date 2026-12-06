@@ -110,7 +110,7 @@ More in [lintsure/lintsure](https://github.com/lintsure/lintsure) and [lintsure/
 | `annotations` | `true` | Show each open finding on its line in the pull request. The runner prints these; no extra permissions. |
 | `sarif` | `false` | Also write `lintsure.sarif`, for GitHub code scanning. |
 | `comment` | `false` | Post one summary comment on the pull request and update it on later runs. See below. |
-| `ref` | `v0.3.17` | Which version of [lintsure/lintsure](https://github.com/lintsure/lintsure) to build and run (branch, tag or commit). Defaults to the latest release tag; use `main` for unreleased changes, or a commit for fully repeatable results. |
+| `ref` | `v0.3.20` | Which version of [lintsure/lintsure](https://github.com/lintsure/lintsure) to build and run (branch, tag or commit). Defaults to the latest release tag; use `main` for unreleased changes, or a commit for fully repeatable results. |
 
 Each rule is high or medium confidence, set from findings reviewed one by one against the code on public projects. See [the field test](https://lintsure.com/field-test). By default only high-confidence findings are listed and the rest are counted. Set `show-all: true` to list them all. Every report ends with a Not covered section that says what the run didn't check.
 
