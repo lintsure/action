@@ -10,7 +10,8 @@ jobs:
       - id: lintsure
         uses: ./
         continue-on-error: true
-        with: { path: test/sample, fail-on: gap }
+        # All lines, not only changed ones: a pull request that leaves the sample alone must still find the planted gap.
+        with: { path: test/sample, fail-on: gap, changed-only: "false" }
       - name: The planted gap must fail the step and appear in the report
         run: |
           test "${{ steps.lintsure.outcome }}" = "failure"
