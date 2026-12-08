@@ -106,6 +106,7 @@ More in [lintsure/lintsure](https://github.com/lintsure/lintsure) and [lintsure/
 | `changed-only` | `auto` | On `pull_request` events, list only findings on lines the pull request changed. The action fetches the base branch for this. |
 | `show-all` | `false` | Also list medium-confidence findings, which are held back by default. |
 | `observe` | `false` | With `fail-on`: report when the run would have failed, and pass anyway. Use it to watch the check for a while before it blocks pull requests. |
+| `rules-check` | `false` | Also fail when `AGENTS.md`, `CLAUDE.md` or another synced file no longer matches `.lintsure/rules.yml`. Needs engine 0.3.22 or later |
 | `new-only` | `true` | When `.lintsure/baseline.json` exists, fail only on findings that are new since the baseline. Existing code doesn't block your first pull request. |
 | `annotations` | `true` | Show each open finding on its line in the pull request. The runner prints these; no extra permissions. |
 | `sarif` | `false` | Also write `lintsure.sarif`, for GitHub code scanning. |

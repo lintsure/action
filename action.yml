@@ -13,6 +13,7 @@ inputs:
   annotations: { description: "Show findings on the changed lines in the pull request (printed by the runner, no extra permissions)", default: "true" }
   sarif: { description: "Also write lintsure.sarif for GitHub code scanning (upload it with github/codeql-action/upload-sarif)", default: "false" }
   comment: { description: "Post or update one summary comment on the pull request. Needs pull-requests write permission. Sends rule names, file paths, line numbers and suggested fixes to GitHub, never code.", default: "false" }
+  rules-check: { description: "Also fail when AGENTS.md, CLAUDE.md or another synced file no longer matches .lintsure/rules.yml. Needs engine 0.3.22 or later.", default: "false" }
   ref: { description: "Git ref of github.com/lintsure/lintsure to run (branch, tag or commit). Defaults to the latest release tag, so results only change when you update it", default: "v0.3.20" }
 outputs:
   report: { description: Path to lintsure-report.json, value: "${{ steps.run.outputs.report }}" }
@@ -65,7 +66,7 @@ runs:
         [ "$LS_ANN" = "true" ] && args+=(--github)
         [ "$LS_SARIF" = "true" ] && args+=(--sarif)
         set +e; node "$RUNNER_TEMP/lintsure/packages/cli/dist/src/index.js" "${args[@]}"; code=$?; set -e
-        cat lintsure-report.md >> "$GITHUB_STEP_SUMMARY"
+        [ -f lintsure-report.md ] && cat lintsure-report.md >> "$GITHUB_STEP_SUMMARY" || echo "Lintsure wrote no report (exit $code)." >> "$GITHUB_STEP_SUMMARY"
         echo "report=$PWD/lintsure-report.json" >> "$GITHUB_OUTPUT"
         [ "$LS_SARIF" = "true" ] && echo "sarif=$PWD/lintsure.sarif" >> "$GITHUB_OUTPUT"
         echo "code=$code" >> "$GITHUB_OUTPUT"
@@ -92,5 +93,12 @@ runs:
             "<sub>Lintsure is a readiness tool, not an audit, a certification or legal advice. A person decides on every change.</sub>"].join("\n");
           require("fs").writeFileSync("lintsure-comment.md", body);'
         gh pr comment "$PR" --edit-last --create-if-none --body-file lintsure-comment.md
+    - if: inputs.rules-check == 'true'
+      shell: bash
+      env:
+        LS_PATH: ${{ inputs.path }}
+      run: node "$RUNNER_TEMP/lintsure/packages/cli/dist/src/index.js" rules check "$LS_PATH"
     - shell: bash
-      run: exit ${{ steps.run.outputs.code }}
+      env:
+        CODE: ${{ steps.run.outputs.code }}
+      run: exit "$CODE"
