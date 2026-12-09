@@ -106,10 +106,12 @@ More in [lintsure/lintsure](https://github.com/lintsure/lintsure) and [lintsure/
 | `changed-only` | `auto` | On `pull_request` events, list only findings on lines the pull request changed. The action fetches the base branch for this. |
 | `show-all` | `false` | Also list medium-confidence findings, which are held back by default. |
 | `observe` | `false` | With `fail-on`: report when the run would have failed, and pass anyway. Use it to watch the check for a while before it blocks pull requests. |
+| `rules-check` | `false` | Also fail when `AGENTS.md`, `CLAUDE.md` or another synced file no longer matches `.lintsure/rules.yml`. Needs engine 0.3.22 or later |
 | `new-only` | `true` | When `.lintsure/baseline.json` exists, fail only on findings that are new since the baseline. Existing code doesn't block your first pull request. |
 | `annotations` | `true` | Show each open finding on its line in the pull request. The runner prints these; no extra permissions. |
 | `sarif` | `false` | Also write `lintsure.sarif`, for GitHub code scanning. |
 | `comment` | `false` | Post one summary comment on the pull request and update it on later runs. See below. |
+| `version` | (empty) | Exact npm version of `lintsure` to run, such as `0.3.21`. The published package is installed and nothing is cloned or built on the runner, so the run is faster and pinned to a release that cannot move. When set, `ref` is not used |
 | `ref` | `v0.3.20` | Which version of [lintsure/lintsure](https://github.com/lintsure/lintsure) to build and run (branch, tag or commit). Defaults to the latest release tag; use `main` for unreleased changes, or a commit for fully repeatable results. |
 
 Each rule is high or medium confidence, set from findings reviewed one by one against the code on public projects. See [the field test](https://lintsure.com/field-test). By default only high-confidence findings are listed and the rest are counted. Set `show-all: true` to list them all. Every report ends with a Not covered section that says what the run didn't check.
