@@ -131,7 +131,7 @@ Both files contain rule ids, file paths, one-way fingerprints and people's reaso
 
 ## The pull request comment (opt-in)
 
-With `comment: true`, the action posts one comment on the pull request and edits it on later runs. It lists new findings with their file and line, the finding and the proposed change. **This sends that text to GitHub through your own workflow token. It never includes code.** Give the job permission to write to pull requests:
+With `comment: true`, the action posts one comment on the pull request and edits it on later runs. It lists the findings that are new since your baseline, or every open finding when there is no baseline, with their file and line, the finding and the proposed change. **This sends that text to GitHub through your own workflow token. It never includes code.** Give the job permission to write to pull requests:
 
 ```yaml
 permissions:
@@ -167,7 +167,7 @@ SARIF results carry a level by risk (high `error`, medium `warning`, low `note`)
 
 ## How it works
 
-The action builds the Lintsure engine from source at `ref`, then runs the CLI on your code. It needs no npm package and no secrets, and only the opt-in comment talks to GitHub's API. A self-test workflow in this repo checks that a planted problem fails the job and that every report carries the disclaimer.
+By default the action builds the Lintsure engine from source at `ref`, then runs the CLI on your code. With `version` set it installs that release from npm instead and builds nothing. It needs no secrets, and only the opt-in comment talks to GitHub's API. A self-test workflow in this repo checks that a planted problem fails the job and that every report carries the disclaimer.
 
 ## Help Lintsure grow
 
