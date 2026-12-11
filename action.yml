@@ -14,8 +14,8 @@ inputs:
   sarif: { description: "Also write lintsure.sarif for GitHub code scanning (upload it with github/codeql-action/upload-sarif)", default: "false" }
   comment: { description: "Post or update one summary comment on the pull request. Needs pull-requests write permission. Sends rule names, file paths, line numbers and suggested fixes to GitHub, never code.", default: "false" }
   rules-check: { description: "Also fail when AGENTS.md, CLAUDE.md or another synced file no longer matches .lintsure/rules.yml. Needs engine 0.3.22 or later.", default: "false" }
-  version: { description: "Exact npm version of lintsure to run, such as 0.3.22. When set, the published package is installed and ref is not used: nothing is cloned or built on the runner.", default: "" }
-  ref: { description: "Git ref of github.com/lintsure/lintsure to run (branch, tag or commit). Defaults to the latest release tag, so results only change when you update it", default: "v0.3.22" }
+  version: { description: "Exact npm version of lintsure to run, such as 0.3.23. When set, the published package is installed and ref is not used: nothing is cloned or built on the runner.", default: "" }
+  ref: { description: "Git ref of github.com/lintsure/lintsure to run (branch, tag or commit). Defaults to the latest release tag, so results only change when you update it", default: "v0.3.23" }
 outputs:
   report: { description: Path to lintsure-report.json, value: "${{ steps.run.outputs.report }}" }
   sarif: { description: Path to lintsure.sarif when sarif is true, value: "${{ steps.run.outputs.sarif }}" }
