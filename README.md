@@ -111,8 +111,8 @@ More in [lintsure/lintsure](https://github.com/lintsure/lintsure) and [lintsure/
 | `annotations` | `true` | Show each open finding on its line in the pull request. The runner prints these; no extra permissions. |
 | `sarif` | `false` | Also write `lintsure.sarif`, for GitHub code scanning. |
 | `comment` | `false` | Post one summary comment on the pull request and update it on later runs. See below. |
-| `version` | (empty) | Exact npm version of `lintsure` to run, such as `0.3.23`. The published package is installed and nothing is cloned or built on the runner, so the run is faster and pinned to a release that cannot move. When set, `ref` is not used |
-| `ref` | `v0.3.23` | Which version of [lintsure/lintsure](https://github.com/lintsure/lintsure) to build and run (branch, tag or commit). Defaults to the latest release tag; use `main` for unreleased changes, or a commit for fully repeatable results. |
+| `version` | (empty) | Exact npm version of `lintsure` to run, such as `0.3.24`. The published package is installed and nothing is cloned or built on the runner, so the run is faster and pinned to a release that cannot move. When set, `ref` is not used |
+| `ref` | `v0.3.24` | Which version of [lintsure/lintsure](https://github.com/lintsure/lintsure) to build and run (branch, tag or commit). Defaults to the latest release tag; use `main` for unreleased changes, or a commit for fully repeatable results. |
 
 Each rule is high or medium confidence, set from findings reviewed one by one against the code on public projects. See [the field test](https://lintsure.com/field-test). By default only high-confidence findings are listed and the rest are counted. Set `show-all: true` to list them all. Every report ends with a Not covered section that says what the run didn't check.
 
