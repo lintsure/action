@@ -116,6 +116,8 @@ More in [lintsure/lintsure](https://github.com/lintsure/lintsure) and [lintsure/
 | `version` | (empty) | Exact npm version of `lintsure` to run, such as `0.3.24`. The published package is installed and nothing is cloned or built on the runner, so the run is faster and pinned to a release that cannot move. When set, `ref` is not used |
 | `ref` | `v0.3.24` | Which version of [lintsure/lintsure](https://github.com/lintsure/lintsure) to build and run (branch, tag or commit). Defaults to the latest release tag; use `main` for unreleased changes, or a commit for fully repeatable results. |
 
+Leave `version` and `ref` empty and the engine follows the release you use via `@v1`. If you pin either one to an older release than the newest on npm, the run shows a notice naming the newer release. The check is a 5-second lookup that never fails the job, and branches or commits get no notice.
+
 Each rule is high or medium confidence, set from findings reviewed one by one against the code on public projects. See [the field test](https://lintsure.com/field-test). By default only high-confidence findings are listed and the rest are counted. Set `show-all: true` to list them all. Every report ends with a Not covered section that says what the run didn't check.
 
 ## Outputs

@@ -38,3 +38,12 @@ jobs:
           node -e 'const r=require("./lintsure-report.json"); if (!r.baseline || r.baseline.newCount !== 0) process.exit(1)'
           test -f lintsure.sarif
           ! grep -q "console.log" lintsure.sarif
+  old-pin-notice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: lintsure
+        uses: ./
+        # An old published release: the update notice may show, but must never fail the job.
+        with: { path: test/sample, fail-on: none, version: 0.3.20 }
+      - run: test -f lintsure-report.json
