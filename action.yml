@@ -1,5 +1,5 @@
 name: Lintsure
-description: Checks the code your AI agents write on every pull request, with findings on the changed lines. Uploads nothing.
+description: Checks the code your AI agents write on every pull request, with findings on the changed lines. Uploads nothing unless you turn on send.
 branding: { icon: triangle, color: blue }
 inputs:
   path: { description: Folder to check, default: "." }
@@ -14,6 +14,8 @@ inputs:
   sarif: { description: "Also write lintsure.sarif for GitHub code scanning (upload it with github/codeql-action/upload-sarif)", default: "false" }
   comment: { description: "Post or update one summary comment on the pull request. Needs pull-requests write permission. Sends rule names, file paths, line numbers and suggested fixes to GitHub, never code.", default: "false" }
   rules-check: { description: "Also fail when AGENTS.md, CLAUDE.md or another synced file no longer matches .lintsure/rules.yml. Needs engine 0.3.22 or later.", default: "false" }
+  send: { description: "Send this run's summary (rule ids, file paths, line numbers, fixes and the pull request link, never code) to your Lintsure workspace, so pull requests show on the dashboard. Needs api-key.", default: "false" }
+  api-key: { description: "A Lintsure API key for send, from Settings, API keys. Pass it from a secret, such as secrets.LINTSURE_API_KEY.", default: "" }
   version: { description: "Exact npm version of lintsure to run, such as 0.3.24. When set, the published package is installed and ref is not used: nothing is cloned or built on the runner.", default: "" }
   ref: { description: "Git ref of github.com/lintsure/lintsure to run (branch, tag or commit). Defaults to the latest release tag, so results only change when you update it", default: "v0.3.24" }
 outputs:
@@ -53,6 +55,8 @@ runs:
         LS_ALL: ${{ inputs.show-all }}
         LS_EVENT: ${{ github.event_name }}
         LS_BASE: ${{ github.base_ref }}
+        LS_SEND: ${{ inputs.send }}
+        LINTSURE_API_KEY: ${{ inputs.api-key }}
       run: |
         args=(scan "$LS_PATH" --json)
         if [ -z "$LS_FW" ] && [ -n "$LS_PRESET" ] && [ ! -f "$LS_PATH/lintsure.config.yaml" ]; then
@@ -73,6 +77,7 @@ runs:
         [ "$LS_OBS" = "true" ] && [ "$LS_FAIL" != "none" ] && args+=(--observe)
         [ "$LS_ANN" = "true" ] && args+=(--github)
         [ "$LS_SARIF" = "true" ] && args+=(--sarif)
+        if [ "$LS_SEND" = "true" ]; then [ -n "$LINTSURE_API_KEY" ] && args+=(--send) || echo "send is on but api-key is empty, so nothing is sent."; fi
         set +e; node "$LS_CLI" "${args[@]}"; code=$?; set -e
         [ -f lintsure-report.md ] && cat lintsure-report.md >> "$GITHUB_STEP_SUMMARY" || echo "Lintsure wrote no report (exit $code)." >> "$GITHUB_STEP_SUMMARY"
         echo "report=$PWD/lintsure-report.json" >> "$GITHUB_OUTPUT"
